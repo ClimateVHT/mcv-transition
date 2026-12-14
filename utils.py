@@ -152,13 +152,14 @@ def plot_change_cat(variable, write_cog_file=False):
     ax2.set_title('CMIP6')
     cmip6_cbar = cmip6_obj.colorbar
     cmip6_cbar.set_ticks([-1, 0, 1], labels=['decrease', 'minimal', 'increase'])
-    
+
+    diff_colors = ['#8CD17D', '#FFBE7D', '#F28E2B', '#59A14F', '#8CD17D', '#59A14F', '#F28E2B', '#FFBE7D', '#8CD17D']
     ax3 = fig.add_subplot(133, projection=ccrs.PlateCarree())
     diff_obj = diff_cat.plot(
         ax=ax3,
         transform=ccrs.PlateCarree(),
         levels=[-0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5],
-        cmap='tab10',
+        colors=diff_colors,
         cbar_kwargs={'location': 'bottom', 'pad': cbar_pad, 'label': None},
     )
     ax3.set_title('Comparison')
